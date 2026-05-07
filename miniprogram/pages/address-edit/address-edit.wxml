@@ -1,5 +1,5 @@
 <view class="page">
-  <form bindsubmit="submit" class="form surface">
+  <form bindsubmit="submit" class="form">
     <input name="receiverName" value="{{form.receiverName}}" placeholder="收件人" />
     <input name="receiverPhone" value="{{form.receiverPhone}}" placeholder="手机号" type="number" />
     <input name="province" value="{{form.province}}" placeholder="省" />
