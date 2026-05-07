@@ -32,6 +32,11 @@
   padding: 24rpx;
 }
 
+.menu {
+  padding-top: 8rpx;
+  padding-bottom: 8rpx;
+}
+
 .section-title {
   font-size: 30rpx;
   font-weight: 750;
@@ -46,13 +51,91 @@
   font-size: 25rpx;
 }
 
-.menu view {
+.menu-item {
+  display: flex;
+  align-items: center;
   height: 88rpx;
-  line-height: 88rpx;
   border-bottom: 1rpx solid #edf2ef;
   font-size: 29rpx;
+  font-weight: 600;
 }
 
-.menu view:last-child {
+.menu-item:last-child {
   border-bottom: 0;
+}
+
+.menu-logo {
+  display: block;
+  position: relative;
+  flex: 0 0 46rpx;
+  width: 46rpx;
+  height: 46rpx;
+  margin-right: 18rpx;
+  border-radius: 14rpx;
+}
+
+.menu-logo::before,
+.menu-logo::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.menu-logo-address {
+  background: #e9f6f1;
+}
+
+.menu-logo-address::before {
+  left: 13rpx;
+  top: 10rpx;
+  width: 20rpx;
+  height: 20rpx;
+  border: 5rpx solid #1a7f64;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+
+.menu-logo-coupon {
+  background: #fff5df;
+}
+
+.menu-logo-coupon::before {
+  left: 9rpx;
+  top: 13rpx;
+  width: 28rpx;
+  height: 20rpx;
+  border: 4rpx solid #c77a08;
+  border-radius: 7rpx;
+}
+
+.menu-logo-coupon::after {
+  left: 22rpx;
+  top: 11rpx;
+  width: 1rpx;
+  height: 24rpx;
+  border-left: 3rpx dashed #c77a08;
+}
+
+.menu-logo-favorite {
+  background: #fff0f2;
+}
+
+.menu-logo-favorite::before {
+  left: 14rpx;
+  top: 19rpx;
+  width: 18rpx;
+  height: 18rpx;
+  background: #c94b62;
+  border-radius: 3rpx;
+  transform: rotate(45deg);
+}
+
+.menu-logo-favorite::after {
+  left: 10rpx;
+  top: 12rpx;
+  width: 18rpx;
+  height: 18rpx;
+  background: #c94b62;
+  border-radius: 50%;
+  box-shadow: 13rpx 0 0 #c94b62;
 }
