@@ -2,17 +2,46 @@ const app = getApp();
 
 Page({
   data: {
-    user: null
+    user: null,
+    isLoggedIn: false,
+    loggingIn: false
   },
 
   onShow() {
-    this.setData({ user: app.globalData.user || wx.getStorageSync("user") });
+    this.syncLoginState();
+  },
+
+  syncLoginState() {
+    const token = app.globalData.token || wx.getStorageSync("token");
+    const user = app.globalData.user || wx.getStorageSync("user");
+    this.setData({
+      user: token ? user : null,
+      isLoggedIn: !!token
+    });
   },
 
   login() {
-    app.ensureLogin().then((user) => {
-      this.setData({ user });
-      wx.showToast({ title: "已登录" });
+    if (this.data.loggingIn) {
+      return;
+    }
+    this.setData({ loggingIn: true });
+    app.loginWithWeChatProfile().then(
+      () => {
+        this.syncLoginState();
+        wx.showToast({ title: "已登录" });
+      },
+      (err) => {
+        wx.showToast({ title: err.message || "登录失败", icon: "none" });
+      }
+    ).then(() => {
+      this.setData({ loggingIn: false });
+    });
+  },
+
+  logout() {
+    app.logout().then(() => {
+      this.syncLoginState();
+      wx.showToast({ title: "已退出" });
     });
   },
 

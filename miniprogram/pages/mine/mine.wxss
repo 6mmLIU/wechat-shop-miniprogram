@@ -22,7 +22,7 @@
 }
 
 .profile button {
-  width: 140rpx;
+  width: 152rpx;
   margin: 0;
 }
 

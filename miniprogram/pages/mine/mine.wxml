@@ -5,7 +5,8 @@
       <view class="name">{{user.nickname || '未登录'}}</view>
       <view class="muted">{{user.phone || '登录后同步购物车、订单和优惠券'}}</view>
     </view>
-    <button class="ghost-btn" bindtap="login">登录</button>
+    <button wx:if="{{isLoggedIn}}" class="ghost-btn" bindtap="logout">退出</button>
+    <button wx:else class="ghost-btn" loading="{{loggingIn}}" disabled="{{loggingIn}}" bindtap="login">{{loggingIn ? '登录中' : '登录'}}</button>
   </view>
 
   <view class="order surface">

@@ -85,4 +85,4 @@ spring:
     password: root
 ```
 
-生产环境需要修改 `app.jwt-secret`，并将 `app.mock-wechat-login` 切换为真实微信登录实现。
+生产环境需要修改 `app.jwt-secret`，并将 `app.mock-wechat-login` 设为 `false`，同时配置 `app.wechat-app-id` 和 `app.wechat-app-secret`，后端会用 `wx.login` 的 code 调用微信 `jscode2session` 换取 openid。
