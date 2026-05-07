@@ -16,7 +16,9 @@ export function Sidebar({ active, onChange }) {
   return (
     <aside className="sidebar">
       <div className="brand">
-        <div className="brand-mark">微</div>
+        <div className="brand-mark">
+          <img src="/assets/wechat-shop-logo.png" alt="微信商城标识" />
+        </div>
         <div>
           <strong>微信商城</strong>
           <span>Admin Console</span>
