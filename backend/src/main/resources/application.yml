@@ -20,6 +20,8 @@ app:
   jwt-ttl-hours: 168
   upload-dir: uploads
   mock-wechat-login: true
+  wechat-app-id:
+  wechat-app-secret:
 
 logging:
   level:

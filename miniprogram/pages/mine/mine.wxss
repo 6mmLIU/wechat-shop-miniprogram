@@ -51,8 +51,8 @@
 }
 
 .profile button {
-  flex: 0 0 150rpx;
-  width: 150rpx;
+  flex: 0 0 152rpx;
+  width: 152rpx;
   margin: 0;
   padding: 0;
   white-space: nowrap;

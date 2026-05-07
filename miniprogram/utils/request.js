@@ -16,8 +16,7 @@ function request(path, options = {}) {
         if (body.code === 0) {
           resolve(body.data);
         } else if (body.code === 401) {
-          wx.removeStorageSync("token");
-          app.globalData.token = "";
+          app.clearSession();
           wx.showToast({ title: body.message || "请先登录", icon: "none" });
           reject(body);
         } else {
