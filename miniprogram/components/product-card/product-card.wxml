@@ -1,5 +1,5 @@
 <view class="product" bindtap="onTap">
-  <image class="cover" src="{{product.mainImage}}" mode="aspectFill" />
+  <image class="cover" src="{{coverSrc}}" mode="aspectFill" binderror="onCoverError" />
   <view class="info">
     <view class="name">{{product.name}}</view>
     <view class="meta">已售 {{product.sales || 0}} · 库存 {{product.stock || 0}}</view>

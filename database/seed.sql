@@ -21,7 +21,9 @@ values
   (1, 4, 'Aurora X1 智能手机', 2999.00, 3499.00, 120, 432, '/assets/products/aurora-x1-main.png', '高刷全面屏、5000mAh 电池、轻薄机身，适合日常学习和办公。', 1, 1),
   (2, 5, 'NexBook Air 14 轻薄本', 5299.00, 5999.00, 64, 188, '/assets/products/nexbook-air-14-main.png', '14 英寸高色域屏，长续航，适合移动办公。', 1, 1),
   (3, 6, 'Stride Pro 缓震跑鞋', 399.00, 599.00, 220, 758, '/assets/products/stride-pro-main.png', '轻量鞋面与稳定缓震中底，适合日常慢跑。', 1, 1),
-  (4, 7, '模块化桌面收纳盒', 89.00, 129.00, 300, 96, '/assets/products/modular-storage-main.png', '可叠放、可组合，保持桌面整洁。', 1, 0);
+  (4, 7, '模块化桌面收纳盒', 89.00, 129.00, 300, 96, '/assets/products/modular-storage-main.png', '可叠放、可组合，保持桌面整洁。', 1, 0),
+  (5, 4, 'AeroTune 降噪耳机', 699.00, 899.00, 85, 22, '/assets/products/headphones.png', '轻量头梁、主动降噪和 40 小时续航，适合通勤与自习。', 1, 1),
+  (6, 7, 'Loop 随行保温杯', 129.00, 169.00, 179, 32, '/assets/products/bottle.png', '316 不锈钢内胆，单手开合，适合办公室和户外随身携带。', 1, 1);
 
 insert into product_image(product_id, image_url, sort_order)
 values
@@ -32,7 +34,9 @@ values
   (3, '/assets/products/stride-pro-main.png', 1),
   (3, '/assets/products/stride-pro-detail.png', 2),
   (4, '/assets/products/modular-storage-main.png', 1),
-  (4, '/assets/products/modular-storage-detail.png', 2);
+  (4, '/assets/products/modular-storage-detail.png', 2),
+  (5, '/assets/products/headphones.png', 1),
+  (6, '/assets/products/bottle.png', 1);
 
 insert into product_sku(product_id, spec_name, spec_value, price, stock, image_url)
 values

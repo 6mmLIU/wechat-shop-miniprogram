@@ -1,5 +1,14 @@
 const { request } = require("../../utils/request");
 const app = getApp();
+const DEFAULT_PRODUCT_IMAGE = "/assets/products/product-placeholder.png";
+
+function getProductImages(product = {}) {
+  const images = product.images && product.images.length ? product.images : [{ imageUrl: product.mainImage }];
+  return images.map((item) => ({
+    ...item,
+    imageUrl: item.imageUrl || DEFAULT_PRODUCT_IMAGE
+  }));
+}
 
 Page({
   data: {
@@ -22,7 +31,7 @@ Page({
   async load() {
     const product = await request(`/product/${this.data.id}`);
     const firstSku = product.skus && product.skus[0];
-    const images = product.images && product.images.length ? product.images : [{ imageUrl: product.mainImage }];
+    const images = getProductImages(product);
     this.setData({
       product,
       images,
@@ -47,6 +56,14 @@ Page({
     });
   },
 
+  onGalleryImageError(event) {
+    const index = Number(event.currentTarget.dataset.index);
+    const images = this.data.images.map((item, currentIndex) => (
+      currentIndex === index ? { ...item, imageUrl: DEFAULT_PRODUCT_IMAGE } : item
+    ));
+    this.setData({ images, detailImages: images.slice(1) });
+  },
+
   async addCart() {
     await app.ensureLogin();
     await request("/cart/add", { method: "POST", data: { productId: this.data.id, skuId: this.data.skuId, quantity: 1 } });
@@ -67,7 +84,7 @@ Page({
       skuId: this.data.skuId,
       quantity: 1,
       name: this.data.product.name,
-      image: this.data.product.mainImage,
+      image: this.data.product.mainImage || DEFAULT_PRODUCT_IMAGE,
       price: this.data.activePrice,
       spec: sku ? sku.specValue : ""
     }];

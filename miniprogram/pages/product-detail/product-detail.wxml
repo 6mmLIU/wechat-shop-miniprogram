@@ -1,7 +1,7 @@
 <view class="detail">
   <swiper class="gallery" indicator-dots circular>
-    <swiper-item wx:for="{{images}}" wx:key="imageUrl">
-      <image src="{{item.imageUrl}}" mode="aspectFill" />
+    <swiper-item wx:for="{{images}}" wx:for-index="index" wx:key="imageUrl">
+      <image src="{{item.imageUrl}}" mode="aspectFill" data-index="{{index}}" binderror="onGalleryImageError" />
     </swiper-item>
   </swiper>
 
