@@ -1,4 +1,5 @@
 const { request } = require("../../utils/request");
+const { DEFAULT_PRODUCT_IMAGE, resolveProductImage } = require("../../utils/image");
 const app = getApp();
 
 Page({
@@ -26,7 +27,31 @@ Page({
   async load() {
     const data = this.data.status === "" ? {} : { status: this.data.status };
     const page = await request("/order/list", { data });
-    const orders = page.records.map((item) => ({ ...item, statusName: this.data.statusText[item.status] }));
+    const orders = page.records.map((item) => ({
+      ...item,
+      statusName: this.data.statusText[item.status],
+      items: (item.items || []).map((goods) => ({
+        ...goods,
+        productImage: resolveProductImage(goods.productImage, goods.productId)
+      }))
+    }));
+    this.setData({ orders });
+  },
+
+  onOrderImageError(event) {
+    const orderIndex = Number(event.currentTarget.dataset.orderIndex);
+    const goodsIndex = Number(event.currentTarget.dataset.goodsIndex);
+    const orders = this.data.orders.map((order, currentOrderIndex) => {
+      if (currentOrderIndex !== orderIndex) return order;
+      return {
+        ...order,
+        items: (order.items || []).map((goods, currentGoodsIndex) => (
+          currentGoodsIndex === goodsIndex
+            ? { ...goods, productImage: resolveProductImage("", goods.productId) || DEFAULT_PRODUCT_IMAGE }
+            : goods
+        ))
+      };
+    });
     this.setData({ orders });
   },
 

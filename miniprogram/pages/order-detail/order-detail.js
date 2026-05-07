@@ -1,4 +1,5 @@
 const { request } = require("../../utils/request");
+const { DEFAULT_PRODUCT_IMAGE, resolveProductImage } = require("../../utils/image");
 
 Page({
   data: {
@@ -18,10 +19,24 @@ Page({
 
   async load() {
     const order = await request(`/order/${this.data.id}`);
+    const items = (order.items || []).map((item) => ({
+      ...item,
+      productImage: resolveProductImage(item.productImage, item.productId)
+    }));
     this.setData({
-      order: { ...order, statusName: this.data.statusText[order.status] },
+      order: { ...order, items, statusName: this.data.statusText[order.status] },
       trace: order.logisticsTrace ? order.logisticsTrace.split(";") : []
     });
+  },
+
+  onOrderImageError(event) {
+    const index = Number(event.currentTarget.dataset.index);
+    const items = (this.data.order.items || []).map((item, currentIndex) => (
+      currentIndex === index
+        ? { ...item, productImage: resolveProductImage("", item.productId) || DEFAULT_PRODUCT_IMAGE }
+        : item
+    ));
+    this.setData({ order: { ...this.data.order, items } });
   },
 
   async pay() {

@@ -5,8 +5,8 @@
   </view>
 
   <swiper class="banner" indicator-dots autoplay circular>
-    <swiper-item wx:for="{{banners}}" wx:key="id">
-      <image src="{{item.imageUrl}}" mode="aspectFill" />
+    <swiper-item wx:for="{{banners}}" wx:for-index="index" wx:key="id">
+      <image src="{{item.imageUrl}}" mode="aspectFill" data-index="{{index}}" binderror="onBannerImageError" />
       <view class="banner-title">{{item.title}}</view>
     </swiper-item>
   </swiper>

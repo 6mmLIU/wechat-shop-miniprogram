@@ -47,8 +47,8 @@ values
 
 insert into banner(title, image_url, link_type, link_id, sort_order, status)
 values
-  ('春季数码焕新', 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&h=520&fit=crop', 'category', 1, 1, 1),
-  ('运动鞋限时优惠', 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=1200&h=520&fit=crop', 'product', 3, 2, 1);
+  ('春季数码焕新', '/assets/banners/hero-digital.png', 'category', 1, 1, 1),
+  ('生活方式精选', '/assets/banners/hero-lifestyle.png', 'product', 3, 2, 1);
 
 insert into coupon(name, type, value, min_amount, total_count, remain_count, per_limit, start_time, end_time, status)
 values
