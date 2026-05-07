@@ -64,12 +64,25 @@
 }
 
 .foot button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 150rpx;
   height: 58rpx;
-  line-height: 58rpx;
+  line-height: normal;
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   border-radius: 12rpx;
   background: #1a7f64;
+  border: 0;
   color: #ffffff;
   font-size: 24rpx;
+  font-weight: 700;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.foot button::after {
+  border: 0;
 }
