@@ -5,7 +5,7 @@
   </view>
 
   <view class="coupon surface" wx:for="{{coupons}}" wx:key="id">
-    <view>
+    <view class="coupon-info">
       <view class="name">{{item.name || item.couponName}}</view>
       <view class="muted">满 {{item.minAmount}} 可用 · {{item.endTime || '长期'}}</view>
     </view>
