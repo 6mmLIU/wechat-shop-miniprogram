@@ -15,11 +15,26 @@
   <view class="order surface">
     <view class="section-title">我的订单</view>
     <view class="order-tabs">
-      <view data-status="" bindtap="goOrders">全部</view>
-      <view data-status="0" bindtap="goOrders">待付款</view>
-      <view data-status="1" bindtap="goOrders">待发货</view>
-      <view data-status="2" bindtap="goOrders">待收货</view>
-      <view data-status="3" bindtap="goOrders">已完成</view>
+      <view class="order-tab" data-status="" bindtap="goOrders">
+        <view class="order-logo order-logo-all"></view>
+        <text>全部</text>
+      </view>
+      <view class="order-tab" data-status="0" bindtap="goOrders">
+        <view class="order-logo order-logo-pay"></view>
+        <text>待付款</text>
+      </view>
+      <view class="order-tab" data-status="1" bindtap="goOrders">
+        <view class="order-logo order-logo-ship"></view>
+        <text>待发货</text>
+      </view>
+      <view class="order-tab" data-status="2" bindtap="goOrders">
+        <view class="order-logo order-logo-receive"></view>
+        <text>待收货</text>
+      </view>
+      <view class="order-tab" data-status="3" bindtap="goOrders">
+        <view class="order-logo order-logo-done"></view>
+        <text>已完成</text>
+      </view>
     </view>
   </view>
 

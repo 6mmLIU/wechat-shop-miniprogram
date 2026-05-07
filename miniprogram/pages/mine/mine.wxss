@@ -83,6 +83,136 @@
   font-size: 25rpx;
 }
 
+.order-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.order-logo {
+  display: block;
+  position: relative;
+  width: 56rpx;
+  height: 56rpx;
+  margin-bottom: 10rpx;
+  border-radius: 18rpx;
+}
+
+.order-logo::before,
+.order-logo::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.order-logo-all {
+  background: #e9f6f1;
+}
+
+.order-logo-all::before {
+  left: 14rpx;
+  top: 14rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 3rpx;
+  background: #1a7f64;
+  box-shadow: 18rpx 0 0 #1a7f64, 0 18rpx 0 #1a7f64, 18rpx 18rpx 0 #1a7f64;
+}
+
+.order-logo-pay {
+  background: #fff5df;
+}
+
+.order-logo-pay::before {
+  left: 12rpx;
+  top: 18rpx;
+  width: 32rpx;
+  height: 22rpx;
+  border: 4rpx solid #c77a08;
+  border-radius: 7rpx;
+}
+
+.order-logo-pay::after {
+  right: 14rpx;
+  bottom: 18rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #c77a08;
+}
+
+.order-logo-ship {
+  background: #eef5ff;
+}
+
+.order-logo-ship::before {
+  left: 12rpx;
+  top: 17rpx;
+  width: 32rpx;
+  height: 25rpx;
+  border: 4rpx solid #4169a8;
+  border-radius: 7rpx;
+}
+
+.order-logo-ship::after {
+  left: 22rpx;
+  top: 13rpx;
+  width: 13rpx;
+  height: 10rpx;
+  border-left: 4rpx solid #4169a8;
+  border-right: 4rpx solid #4169a8;
+  border-bottom: 4rpx solid #4169a8;
+  border-radius: 0 0 6rpx 6rpx;
+}
+
+.order-logo-receive {
+  background: #fff0ea;
+}
+
+.order-logo-receive::before {
+  left: 14rpx;
+  top: 18rpx;
+  width: 28rpx;
+  height: 24rpx;
+  border: 4rpx solid #b95d28;
+  border-radius: 8rpx;
+}
+
+.order-logo-receive::after {
+  left: 22rpx;
+  top: 12rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border: 4rpx solid #b95d28;
+  border-bottom: 0;
+  border-radius: 12rpx 12rpx 0 0;
+}
+
+.order-logo-done {
+  background: #eaf8ee;
+}
+
+.order-logo-done::before {
+  left: 13rpx;
+  top: 13rpx;
+  width: 30rpx;
+  height: 30rpx;
+  border: 4rpx solid #238a51;
+  border-radius: 50%;
+}
+
+.order-logo-done::after {
+  left: 22rpx;
+  top: 25rpx;
+  width: 14rpx;
+  height: 8rpx;
+  border-left: 4rpx solid #238a51;
+  border-bottom: 4rpx solid #238a51;
+  transform: rotate(-45deg);
+}
+
 .menu-item {
   display: flex;
   align-items: center;
