@@ -87,7 +87,7 @@ function App() {
         originalPrice: 259,
         stock: 100,
         mainImage: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=800&fit=crop",
-        description: "后台快速创建的演示商品。",
+        description: "后台新建商品。",
         status: 1,
         isRecommend: 0
       }

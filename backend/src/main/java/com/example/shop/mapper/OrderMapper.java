@@ -3,6 +3,7 @@ package com.example.shop.mapper;
 import com.example.shop.entity.OrderEntity;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
@@ -103,4 +104,36 @@ public interface OrderMapper {
 
   @Select("select count(*) from orders where status = 1")
   long pendingShip();
+
+  @Select("""
+      with recursive date_range as (
+        select date_sub(curdate(), interval 89 day) as trend_date
+        union all
+        select date_add(trend_date, interval 1 day)
+        from date_range
+        where trend_date < curdate()
+      ),
+      order_daily as (
+        select date(created_at) as trend_date, count(*) as orders
+        from orders
+        where created_at >= date_sub(curdate(), interval 89 day)
+        group by date(created_at)
+      ),
+      sales_daily as (
+        select date(pay_time) as trend_date, coalesce(sum(pay_amount), 0) as sales
+        from orders
+        where status in (1, 2, 3)
+          and pay_time is not null
+          and pay_time >= date_sub(curdate(), interval 89 day)
+        group by date(pay_time)
+      )
+      select date_format(d.trend_date, '%Y-%m-%d') as date,
+             coalesce(o.orders, 0) as orders,
+             coalesce(s.sales, 0) as sales
+      from date_range d
+      left join order_daily o on o.trend_date = d.trend_date
+      left join sales_daily s on s.trend_date = d.trend_date
+      order by d.trend_date
+      """)
+  List<Map<String, Object>> salesTrend();
 }

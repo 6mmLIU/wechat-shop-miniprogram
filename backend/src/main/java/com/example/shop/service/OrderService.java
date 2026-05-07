@@ -210,7 +210,8 @@ public class OrderService {
     return Map.of(
         "todayOrders", orderMapper.todayOrders(),
         "todaySales", orderMapper.todaySales(),
-        "pendingShip", orderMapper.pendingShip()
+        "pendingShip", orderMapper.pendingShip(),
+        "salesTrend", orderMapper.salesTrend()
     );
   }
 

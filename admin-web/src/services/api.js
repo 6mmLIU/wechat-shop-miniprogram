@@ -30,6 +30,19 @@ async function loginRequest() {
 
 export async function api(path, options = {}) {
   await adminLogin();
+  const body = await request(path, options);
+  if (body.code === 401) {
+    clearAdminSession();
+    await adminLogin();
+    const retryBody = await request(path, options);
+    if (retryBody.code !== 0) throw new Error(retryBody.message || "请求失败");
+    return retryBody.data;
+  }
+  if (body.code !== 0) throw new Error(body.message || "请求失败");
+  return body.data;
+}
+
+async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
     method: options.method || "GET",
     headers: {
@@ -38,9 +51,7 @@ export async function api(path, options = {}) {
     },
     body: options.body ? JSON.stringify(options.body) : undefined
   });
-  const body = await res.json();
-  if (body.code !== 0) throw new Error(body.message || "请求失败");
-  return body.data;
+  return res.json();
 }
 
 export function clearAdminSession() {
