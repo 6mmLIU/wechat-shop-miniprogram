@@ -79,14 +79,32 @@
   left: 0;
   right: 0;
   bottom: 0;
-  display: grid;
-  grid-template-columns: 150rpx 210rpx 1fr;
+  display: flex;
+  align-items: center;
   gap: 14rpx;
   padding: 18rpx 24rpx 28rpx;
+  box-sizing: border-box;
   background: #ffffff;
   border-top: 1rpx solid #e6ece8;
 }
 
 .bar button {
   margin: 0;
+  min-width: 0;
+  height: 88rpx;
+  font-size: 28rpx;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bar .favorite-btn {
+  width: 132rpx;
+}
+
+.bar .cart-btn {
+  flex: 1;
+}
+
+.bar .buy-btn {
+  flex: 1.12;
 }
