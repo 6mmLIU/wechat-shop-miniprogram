@@ -11,14 +11,27 @@
 }
 
 .search button {
+  flex: 0 0 130rpx;
   width: 130rpx;
   height: 64rpx;
-  line-height: 64rpx;
+  line-height: normal;
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   border-radius: 12rpx;
+  border: 0;
   background: #1a7f64;
   color: #ffffff;
   font-size: 26rpx;
+  font-weight: 700;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search button::after {
+  border: 0;
 }
 
 .sort-row {
