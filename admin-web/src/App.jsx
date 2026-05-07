@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Search, Wifi, WifiOff } from "lucide-react";
+import { Search } from "lucide-react";
 import { createRoot } from "react-dom/client";
 import { Sidebar } from "./components/Sidebar.jsx";
 import { CouponsPanel, GenericPanel, OrdersPanel, Overview, ProductsPanel, StatusBadge, UsersPanel } from "./components/Panels.jsx";
 import { fallbackCoupons, fallbackDashboard, fallbackOrders, fallbackProducts, fallbackUsers } from "./data/fallback.js";
-import { api, clearAdminSession } from "./services/api.js";
+import { api } from "./services/api.js";
 import "./styles/admin.css";
 
 function App() {
@@ -131,11 +131,6 @@ function App() {
     load();
   }
 
-  function logout() {
-    clearAdminSession();
-    load();
-  }
-
   return (
     <div className="admin-shell">
       <Sidebar active={active} onChange={setActive} />
@@ -147,11 +142,6 @@ function App() {
           </div>
           <div className="top-actions">
             <div className="searchbox"><Search size={17} /><span>搜索订单、商品、手机号</span></div>
-            <div className={`connection ${apiOnline ? "online" : "offline"}`}>
-              {apiOnline ? <Wifi size={17} /> : <WifiOff size={17} />}
-              {apiOnline ? "API 已连接" : "演示数据"}
-            </div>
-            <button className="secondary-action" onClick={logout}>重新登录</button>
           </div>
         </header>
 
