@@ -1,0 +1,77 @@
+.confirm {
+  padding-bottom: 150rpx;
+}
+
+.address,
+.block {
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.addr-title {
+  margin-bottom: 10rpx;
+  font-size: 31rpx;
+  font-weight: 740;
+}
+
+.goods {
+  display: flex;
+  gap: 18rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #edf2ef;
+}
+
+.goods:last-child {
+  border-bottom: 0;
+}
+
+.goods image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 14rpx;
+  background: #edf2ef;
+}
+
+.goods-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.goods-name {
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 38rpx;
+}
+
+.goods-row,
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  font-size: 28rpx;
+}
+
+.settle {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 30rpx;
+  height: 116rpx;
+  padding: 14rpx 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  box-shadow: 0 16rpx 44rpx rgba(17, 38, 30, 0.12);
+}
+
+.settle button {
+  width: 250rpx;
+  margin: 0;
+}
+
+.total {
+  margin-left: 12rpx;
+  font-size: 36rpx;
+}

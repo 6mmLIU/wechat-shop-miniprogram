@@ -1,0 +1,195 @@
+import { AlertTriangle, CheckCircle2, PackageCheck, Plus, Truck } from "lucide-react";
+import { DataTable } from "./DataTable.jsx";
+import { StatCard } from "./StatCard.jsx";
+
+const orderStatus = ["待付款", "待发货", "待收货", "已完成", "已取消", "已退款"];
+
+export function StatusBadge({ value, tone = "green" }) {
+  return <span className={`badge ${tone}`}>{value}</span>;
+}
+
+export function Overview({ dashboard, products, orders, apiOnline }) {
+  const lowStock = products.filter((item) => Number(item.stock) < 80);
+  return (
+    <div className="stack">
+      <div className="kpi-grid">
+        <StatCard label="今日订单" value={dashboard.todayOrders} hint="含全部来源订单" />
+        <StatCard label="今日销售额" value={`¥${Number(dashboard.todaySales || 0).toLocaleString()}`} hint="模拟支付后计入" />
+        <StatCard label="待发货" value={dashboard.pendingShip} hint="需要管理员处理" />
+        <StatCard label="接口状态" value={apiOnline ? "已连接" : "演示数据"} hint={apiOnline ? "后端响应正常" : "启动后端后自动接入"} />
+      </div>
+
+      <div className="overview-grid">
+        <section className="panel wide">
+          <div className="panel-head">
+            <div>
+              <h2>销售趋势</h2>
+              <p>近 7 日订单与销售额概览</p>
+            </div>
+            <StatusBadge value="实时" />
+          </div>
+          <div className="chart" aria-label="sales chart">
+            {[42, 56, 48, 72, 66, 88, 76].map((height, index) => (
+              <div key={index} style={{ "--height": `${height}%` }}>
+                <span />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="panel">
+          <div className="panel-head">
+            <div>
+              <h2>库存预警</h2>
+              <p>低于 80 件的商品</p>
+            </div>
+            <AlertTriangle size={20} />
+          </div>
+          <div className="stock-list">
+            {lowStock.length === 0 ? (
+              <div className="empty-inline">暂无低库存商品</div>
+            ) : lowStock.map((item) => (
+              <div key={item.id} className="stock-row">
+                <span>{item.name}</span>
+                <strong>{item.stock}</strong>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <section className="panel">
+        <div className="panel-head">
+          <div>
+            <h2>待处理订单</h2>
+            <p>管理员发货前的关键队列</p>
+          </div>
+          <PackageCheck size={20} />
+        </div>
+        <DataTable
+          columns={[
+            { key: "orderNo", label: "订单号" },
+            { key: "receiverName", label: "收件人" },
+            { key: "payAmount", label: "金额", render: (row) => `¥${row.payAmount}` },
+            { key: "status", label: "状态", render: (row) => <StatusBadge value={orderStatus[row.status]} tone={row.status === 1 ? "amber" : "green"} /> }
+          ]}
+          rows={orders.slice(0, 5)}
+        />
+      </section>
+    </div>
+  );
+}
+
+export function ProductsPanel({ products, onToggleStatus, onCreateProduct }) {
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <div>
+          <h2>商品管理</h2>
+          <p>商品上下架、库存与推荐状态</p>
+        </div>
+        <button className="primary-action" onClick={onCreateProduct}><Plus size={16} />新增演示商品</button>
+      </div>
+      <DataTable
+        rows={products}
+        columns={[
+          { key: "name", label: "商品" },
+          { key: "categoryName", label: "分类" },
+          { key: "price", label: "售价", render: (row) => `¥${row.price}` },
+          { key: "stock", label: "库存" },
+          { key: "sales", label: "销量" },
+          { key: "status", label: "状态", render: (row) => <StatusBadge value={row.status === 1 ? "上架" : "下架"} tone={row.status === 1 ? "green" : "gray"} /> },
+          { key: "actions", label: "操作", render: (row) => <button className="text-action" onClick={() => onToggleStatus(row)}>{row.status === 1 ? "下架" : "上架"}</button> }
+        ]}
+      />
+    </section>
+  );
+}
+
+export function OrdersPanel({ orders, onShip }) {
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <div>
+          <h2>订单管理</h2>
+          <p>查看订单状态并对待发货订单填写物流单号</p>
+        </div>
+        <Truck size={20} />
+      </div>
+      <DataTable
+        rows={orders}
+        columns={[
+          { key: "orderNo", label: "订单号" },
+          { key: "receiverName", label: "收件人" },
+          { key: "receiverPhone", label: "手机号" },
+          { key: "payAmount", label: "实付", render: (row) => `¥${row.payAmount}` },
+          { key: "status", label: "状态", render: (row) => <StatusBadge value={orderStatus[row.status]} tone={row.status === 1 ? "amber" : "green"} /> },
+          { key: "actions", label: "操作", render: (row) => row.status === 1 ? <button className="text-action" onClick={() => onShip(row)}>发货</button> : <span className="muted-text">无</span> }
+        ]}
+      />
+    </section>
+  );
+}
+
+export function UsersPanel({ users, onSetStatus }) {
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <div>
+          <h2>用户管理</h2>
+          <p>查看用户状态，必要时禁用异常账号</p>
+        </div>
+      </div>
+      <DataTable
+        rows={users}
+        columns={[
+          { key: "nickname", label: "昵称" },
+          { key: "phone", label: "手机号" },
+          { key: "role", label: "角色", render: (row) => row.role === 1 ? "管理员" : "普通用户" },
+          { key: "status", label: "状态", render: (row) => <StatusBadge value={row.status === 1 ? "正常" : "禁用"} tone={row.status === 1 ? "green" : "gray"} /> },
+          { key: "actions", label: "操作", render: (row) => <button className="text-action" onClick={() => onSetStatus(row)}>{row.status === 1 ? "禁用" : "启用"}</button> }
+        ]}
+      />
+    </section>
+  );
+}
+
+export function CouponsPanel({ coupons, onCreateCoupon }) {
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <div>
+          <h2>优惠券管理</h2>
+          <p>满减券、折扣券与库存控制</p>
+        </div>
+        <button className="primary-action" onClick={onCreateCoupon}><Plus size={16} />创建满减券</button>
+      </div>
+      <DataTable
+        rows={coupons}
+        columns={[
+          { key: "name", label: "名称" },
+          { key: "type", label: "类型", render: (row) => row.type === 2 ? "折扣券" : "满减券" },
+          { key: "value", label: "优惠", render: (row) => row.type === 2 ? `${Number(row.value) * 10}折` : `¥${row.value}` },
+          { key: "minAmount", label: "门槛", render: (row) => `¥${row.minAmount}` },
+          { key: "remainCount", label: "剩余" },
+          { key: "status", label: "状态", render: (row) => <StatusBadge value={row.status === 1 ? "启用" : "停用"} tone={row.status === 1 ? "green" : "gray"} /> }
+        ]}
+      />
+    </section>
+  );
+}
+
+export function GenericPanel({ title, description, rows, columns }) {
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <div>
+          <h2>{title}</h2>
+          <p>{description}</p>
+        </div>
+        <CheckCircle2 size={20} />
+      </div>
+      <DataTable rows={rows} columns={columns} />
+    </section>
+  );
+}

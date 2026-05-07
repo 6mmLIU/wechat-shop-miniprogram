@@ -1,0 +1,40 @@
+.address-page {
+  padding-bottom: 130rpx;
+}
+
+.addr {
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+  font-size: 30rpx;
+  font-weight: 750;
+}
+
+.tag {
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+  background: #e8f6ef;
+  color: #1a7f64;
+  font-size: 22rpx;
+}
+
+.ops {
+  display: flex;
+  justify-content: flex-end;
+  gap: 28rpx;
+  margin-top: 18rpx;
+  color: #1a7f64;
+  font-size: 25rpx;
+}
+
+.add {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 30rpx;
+}

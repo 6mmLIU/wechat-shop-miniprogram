@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="tabs">
+    <text class="{{tab === 'available' ? 'active' : ''}}" data-tab="available" bindtap="switchTab">领券中心</text>
+    <text class="{{tab === 'mine' ? 'active' : ''}}" data-tab="mine" bindtap="switchTab">我的券</text>
+  </view>
+
+  <view class="coupon surface" wx:for="{{coupons}}" wx:key="id">
+    <view>
+      <view class="name">{{item.name || item.couponName}}</view>
+      <view class="muted">满 {{item.minAmount}} 可用 · {{item.endTime || '长期'}}</view>
+    </view>
+    <view class="right">
+      <view class="value">{{item.displayValue}}</view>
+      <button wx:if="{{tab === 'available'}}" data-id="{{item.id}}" bindtap="claim">领取</button>
+      <text wx:else class="muted">{{item.statusName}}</text>
+    </view>
+  </view>
+</view>

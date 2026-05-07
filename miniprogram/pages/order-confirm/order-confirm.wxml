@@ -1,0 +1,37 @@
+<view class="page confirm">
+  <view class="address surface" bindtap="chooseAddress">
+    <view wx:if="{{address}}">
+      <view class="addr-title">{{address.receiverName}} {{address.receiverPhone}}</view>
+      <view class="muted">{{address.province}}{{address.city}}{{address.district}}{{address.detailAddress}}</view>
+    </view>
+    <view wx:else class="muted">请选择收货地址</view>
+  </view>
+
+  <view class="surface block">
+    <view class="goods" wx:for="{{items}}" wx:key="productId">
+      <image src="{{item.image}}" mode="aspectFill" />
+      <view class="goods-info">
+        <view class="goods-name">{{item.name}}</view>
+        <view class="muted" wx:if="{{item.spec}}">{{item.spec}}</view>
+        <view class="goods-row"><text class="price">¥{{item.price}}</text><text>x{{item.quantity}}</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="surface block">
+    <view class="line">
+      <text>优惠券</text>
+      <picker range="{{couponLabels}}" bindchange="selectCoupon">
+        <text class="muted">{{selectedCoupon ? selectedCoupon.couponName : '不使用优惠券'}}</text>
+      </picker>
+    </view>
+    <view class="line"><text>商品金额</text><text>¥{{total}}</text></view>
+    <view class="line"><text>运费</text><text>¥{{freight}}</text></view>
+    <view class="line"><text>优惠</text><text>-¥{{discount}}</text></view>
+  </view>
+
+  <view class="settle surface">
+    <view><text class="muted">应付</text><text class="price total">¥{{payAmount}}</text></view>
+    <button class="primary-btn" bindtap="submit">提交订单</button>
+  </view>
+</view>

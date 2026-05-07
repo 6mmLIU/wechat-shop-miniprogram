@@ -1,0 +1,92 @@
+.detail {
+  padding-bottom: 130rpx;
+}
+
+.gallery {
+  width: 100%;
+  height: 680rpx;
+  background: #edf2ef;
+}
+
+.gallery image {
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  margin: 20rpx 24rpx 0;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #ffffff;
+  border: 1rpx solid #e6ece8;
+}
+
+.price {
+  color: #d84d2f;
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.title {
+  margin-top: 12rpx;
+  font-size: 36rpx;
+  font-weight: 780;
+  line-height: 48rpx;
+}
+
+.panel-title {
+  margin-bottom: 18rpx;
+  font-size: 30rpx;
+  font-weight: 750;
+}
+
+.sku-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.sku {
+  min-width: 120rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 14rpx;
+  background: #f5f8f6;
+  border: 1rpx solid #dfe8e3;
+  text-align: center;
+  font-size: 26rpx;
+}
+
+.sku.active {
+  color: #ffffff;
+  background: #1a7f64;
+  border-color: #1a7f64;
+}
+
+.desc,
+.review {
+  color: #46534e;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.stars {
+  color: #e6a23c;
+  letter-spacing: 4rpx;
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 150rpx 210rpx 1fr;
+  gap: 14rpx;
+  padding: 18rpx 24rpx 28rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #e6ece8;
+}
+
+.bar button {
+  margin: 0;
+}

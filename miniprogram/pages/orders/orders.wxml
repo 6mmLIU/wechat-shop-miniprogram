@@ -1,0 +1,21 @@
+<view class="page orders">
+  <scroll-view class="tabs" scroll-x>
+    <text wx:for="{{tabs}}" wx:key="label" class="{{status === item.value ? 'active' : ''}}" data-status="{{item.value}}" bindtap="switchStatus">{{item.label}}</text>
+  </scroll-view>
+
+  <view class="order surface" wx:for="{{orders}}" wx:key="id" bindtap="detail" data-id="{{item.id}}">
+    <view class="head"><text>{{item.orderNo}}</text><text class="state">{{item.statusName}}</text></view>
+    <view class="goods" wx:for="{{item.items}}" wx:key="id">
+      <image src="{{item.productImage}}" mode="aspectFill" />
+      <view class="goods-info">
+        <view>{{item.productName}}</view>
+        <view class="muted">x{{item.quantity}} · ¥{{item.productPrice}}</view>
+      </view>
+    </view>
+    <view class="foot">
+      <text>实付 <text class="price">¥{{item.payAmount}}</text></text>
+      <button wx:if="{{item.status === 0}}" catchtap="pay" data-id="{{item.id}}">支付</button>
+      <button wx:if="{{item.status === 2}}" catchtap="receive" data-id="{{item.id}}">确认收货</button>
+    </view>
+  </view>
+</view>

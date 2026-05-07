@@ -1,0 +1,62 @@
+.category-page {
+  display: flex;
+  height: 100vh;
+  background: #f6f8f7;
+}
+
+.side {
+  width: 180rpx;
+  background: #ffffff;
+  border-right: 1rpx solid #e6ece8;
+}
+
+.side-item {
+  padding: 30rpx 20rpx;
+  color: #697670;
+  font-size: 27rpx;
+  border-left: 6rpx solid transparent;
+}
+
+.side-item.active {
+  color: #1a7f64;
+  font-weight: 750;
+  border-left-color: #1a7f64;
+  background: #f0f8f4;
+}
+
+.content {
+  flex: 1;
+  padding: 22rpx;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.child-row {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.child-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 60rpx;
+  padding: 0 22rpx;
+  margin-right: 14rpx;
+  border-radius: 14rpx;
+  background: #ffffff;
+  color: #5c6963;
+  border: 1rpx solid #e6ece8;
+  font-size: 25rpx;
+}
+
+.child-pill.active {
+  color: #ffffff;
+  background: #1a7f64;
+  border-color: #1a7f64;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}

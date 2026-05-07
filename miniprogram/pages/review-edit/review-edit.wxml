@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="surface form">
+    <view class="label">评分</view>
+    <view class="stars">
+      <text wx:for="{{starList}}" wx:key="*this" data-score="{{item}}" bindtap="setRating" class="{{rating >= item ? 'on' : ''}}">★</text>
+    </view>
+    <textarea value="{{content}}" placeholder="写下你的真实体验" bindinput="inputContent" />
+    <button class="primary-btn" bindtap="submit">提交评价</button>
+  </view>
+</view>

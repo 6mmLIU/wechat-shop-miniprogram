@@ -1,0 +1,45 @@
+page {
+  background: #f6f8f7;
+  color: #17201c;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.surface {
+  background: #ffffff;
+  border: 1rpx solid #e6ece8;
+  border-radius: 16rpx;
+}
+
+.muted {
+  color: #76837d;
+}
+
+.price {
+  color: #d84d2f;
+  font-weight: 700;
+}
+
+.primary-btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 16rpx;
+  background: #1a7f64;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 30rpx;
+}
+
+.ghost-btn {
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 14rpx;
+  background: #eef6f2;
+  color: #1a7f64;
+  font-size: 28rpx;
+}

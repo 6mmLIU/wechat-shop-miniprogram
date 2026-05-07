@@ -1,0 +1,6 @@
+<view class="page">
+  <view wx:if="{{products.length === 0}}" class="empty surface">暂无收藏商品</view>
+  <view class="grid">
+    <product-card wx:for="{{products}}" wx:key="id" product="{{item}}" />
+  </view>
+</view>

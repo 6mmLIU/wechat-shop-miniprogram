@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="search surface">
+    <input value="{{keyword}}" placeholder="输入商品关键词" confirm-type="search" bindinput="onInput" bindconfirm="search" />
+    <button bindtap="search">搜索</button>
+  </view>
+  <view class="sort-row">
+    <text class="{{sort === 'sales' ? 'active' : ''}}" data-sort="sales" bindtap="setSort">销量</text>
+    <text class="{{sort === 'price_asc' ? 'active' : ''}}" data-sort="price_asc" bindtap="setSort">价格升序</text>
+    <text class="{{sort === 'price_desc' ? 'active' : ''}}" data-sort="price_desc" bindtap="setSort">价格降序</text>
+  </view>
+  <view class="grid">
+    <product-card wx:for="{{products}}" wx:key="id" product="{{item}}" />
+  </view>
+</view>

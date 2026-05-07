@@ -1,0 +1,12 @@
+<view class="page">
+  <form bindsubmit="submit" class="form surface">
+    <input name="receiverName" value="{{form.receiverName}}" placeholder="收件人" />
+    <input name="receiverPhone" value="{{form.receiverPhone}}" placeholder="手机号" type="number" />
+    <input name="province" value="{{form.province}}" placeholder="省" />
+    <input name="city" value="{{form.city}}" placeholder="市" />
+    <input name="district" value="{{form.district}}" placeholder="区/县" />
+    <input name="detailAddress" value="{{form.detailAddress}}" placeholder="详细地址" />
+    <label class="check"><checkbox name="isDefault" checked="{{form.isDefault === 1}}" />设为默认地址</label>
+    <button class="primary-btn" form-type="submit">保存</button>
+  </form>
+</view>

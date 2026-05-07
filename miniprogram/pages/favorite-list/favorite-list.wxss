@@ -1,0 +1,11 @@
+.empty {
+  padding: 80rpx 20rpx;
+  text-align: center;
+  color: #76837d;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}

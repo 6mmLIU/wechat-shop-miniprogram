@@ -1,0 +1,33 @@
+.form {
+  padding: 26rpx;
+}
+
+.label {
+  font-size: 30rpx;
+  font-weight: 750;
+}
+
+.stars {
+  margin: 20rpx 0;
+  color: #ccd5d0;
+  font-size: 54rpx;
+  letter-spacing: 12rpx;
+}
+
+.stars .on {
+  color: #e6a23c;
+}
+
+textarea {
+  width: 100%;
+  min-height: 260rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  border-radius: 14rpx;
+  background: #f6f8f7;
+  font-size: 28rpx;
+}
+
+button {
+  margin-top: 26rpx;
+}

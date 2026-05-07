@@ -1,0 +1,31 @@
+<view class="page cart-page">
+  <view wx:if="{{items.length === 0}}" class="empty surface">
+    <view>购物车还是空的</view>
+    <button class="ghost-btn" bindtap="goHome">去逛逛</button>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="cart-item surface">
+    <checkbox checked="{{item.checked === 1}}" data-id="{{item.id}}" bindtap="toggleChecked" />
+    <image src="{{item.productImage}}" mode="aspectFill" />
+    <view class="info">
+      <view class="name">{{item.productName}}</view>
+      <view class="muted" wx:if="{{item.specValue}}">{{item.specName}}：{{item.specValue}}</view>
+      <view class="row">
+        <text class="price">¥{{item.displayPrice}}</text>
+        <view class="stepper">
+          <text data-id="{{item.id}}" data-delta="-1" bindtap="changeQty">−</text>
+          <text>{{item.quantity}}</text>
+          <text data-id="{{item.id}}" data-delta="1" bindtap="changeQty">＋</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="settle surface">
+    <view>
+      <text class="muted">合计</text>
+      <text class="price total">¥{{total}}</text>
+    </view>
+    <button class="primary-btn" bindtap="checkout">结算</button>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+.form {
+  padding: 20rpx 24rpx 28rpx;
+}
+
+.form input {
+  height: 92rpx;
+  border-bottom: 1rpx solid #edf2ef;
+  font-size: 29rpx;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  height: 90rpx;
+  color: #46534e;
+  font-size: 28rpx;
+}
+
+.form button {
+  margin-top: 20rpx;
+}

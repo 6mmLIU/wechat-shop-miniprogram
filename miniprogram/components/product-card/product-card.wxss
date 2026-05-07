@@ -1,0 +1,50 @@
+.product {
+  background: #ffffff;
+  border: 1rpx solid #e6ece8;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.cover {
+  width: 100%;
+  height: 240rpx;
+  background: #edf2ef;
+}
+
+.info {
+  padding: 18rpx;
+}
+
+.name {
+  min-height: 72rpx;
+  font-size: 28rpx;
+  font-weight: 650;
+  line-height: 36rpx;
+}
+
+.meta {
+  margin-top: 8rpx;
+  color: #76837d;
+  font-size: 22rpx;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.price {
+  color: #d84d2f;
+  font-size: 30rpx;
+  font-weight: 750;
+}
+
+.tag {
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+  background: #e8f6ef;
+  color: #1a7f64;
+  font-size: 20rpx;
+}

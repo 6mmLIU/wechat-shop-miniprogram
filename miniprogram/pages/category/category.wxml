@@ -1,0 +1,17 @@
+<view class="category-page">
+  <scroll-view class="side" scroll-y>
+    <view wx:for="{{parents}}" wx:key="id" class="side-item {{activeParentId === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="selectParent">
+      {{item.name}}
+    </view>
+  </scroll-view>
+  <view class="content">
+    <scroll-view class="child-row" scroll-x>
+      <view class="child-pill {{activeCategoryId === item.id ? 'active' : ''}}" wx:for="{{children}}" wx:key="id" data-id="{{item.id}}" bindtap="selectChild">
+        {{item.name}}
+      </view>
+    </scroll-view>
+    <view class="grid">
+      <product-card wx:for="{{products}}" wx:key="id" product="{{item}}" />
+    </view>
+  </view>
+</view>

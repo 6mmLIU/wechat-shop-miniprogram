@@ -1,0 +1,11 @@
+<view class="product" bindtap="onTap">
+  <image class="cover" src="{{product.mainImage}}" mode="aspectFill" />
+  <view class="info">
+    <view class="name">{{product.name}}</view>
+    <view class="meta">已售 {{product.sales || 0}} · 库存 {{product.stock || 0}}</view>
+    <view class="foot">
+      <text class="price">¥{{product.price}}</text>
+      <text class="tag" wx:if="{{product.isRecommend}}">推荐</text>
+    </view>
+  </view>
+</view>

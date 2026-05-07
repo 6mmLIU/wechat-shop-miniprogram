@@ -1,0 +1,14 @@
+{
+  "appid": "touristappid",
+  "projectname": "wechat-shop-miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXML": true
+  },
+  "compileType": "miniprogram"
+}

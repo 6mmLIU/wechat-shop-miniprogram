@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="profile surface">
+    <image src="{{user.avatarUrl || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop'}}" mode="aspectFill" />
+    <view class="info">
+      <view class="name">{{user.nickname || '未登录'}}</view>
+      <view class="muted">{{user.phone || '登录后同步购物车、订单和优惠券'}}</view>
+    </view>
+    <button class="ghost-btn" bindtap="login">登录</button>
+  </view>
+
+  <view class="order surface">
+    <view class="section-title">我的订单</view>
+    <view class="order-tabs">
+      <view data-status="" bindtap="goOrders">全部</view>
+      <view data-status="0" bindtap="goOrders">待付款</view>
+      <view data-status="1" bindtap="goOrders">待发货</view>
+      <view data-status="2" bindtap="goOrders">待收货</view>
+      <view data-status="3" bindtap="goOrders">已完成</view>
+    </view>
+  </view>
+
+  <view class="menu surface">
+    <view bindtap="goAddress">收货地址</view>
+    <view bindtap="goCoupons">我的优惠券</view>
+    <view bindtap="goFavorites">我的收藏</view>
+  </view>
+</view>
