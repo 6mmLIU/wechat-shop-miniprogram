@@ -25,8 +25,14 @@ export function Sidebar({ active, onChange }) {
         </div>
       </div>
       <nav>
-        {items.map(([key, label, Icon]) => (
-          <button key={key} className={active === key ? "active" : ""} onClick={() => onChange(key)}>
+        {items.map(([key, label, Icon], index) => (
+          <button
+            key={key}
+            className={active === key ? "active" : ""}
+            aria-current={active === key ? "page" : undefined}
+            style={{ "--nav-index": index }}
+            onClick={() => onChange(key)}
+          >
             <Icon size={18} />
             <span>{label}</span>
           </button>

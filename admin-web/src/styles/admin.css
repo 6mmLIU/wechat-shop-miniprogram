@@ -13,6 +13,13 @@
   --amber-soft: #fff4df;
   --coral: #d84d2f;
   --shadow: 0 18px 60px rgba(24, 51, 41, 0.08);
+  --shadow-lift: 0 20px 46px rgba(24, 51, 41, 0.12);
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 160ms;
+  --motion-med: 260ms;
+  --motion-slow: 420ms;
+  --panel-translate-y: 12px;
+  --panel-blur: 0px;
 }
 
 * {
@@ -52,6 +59,7 @@ button {
   align-items: center;
   gap: 12px;
   padding: 8px 10px 26px;
+  animation: surface-in var(--motion-slow) var(--motion-ease) both;
 }
 
 .brand-mark {
@@ -69,6 +77,14 @@ button {
   width: 44px;
   height: 44px;
   object-fit: cover;
+  transition:
+    transform var(--motion-med) var(--motion-ease),
+    filter var(--motion-med) var(--motion-ease);
+}
+
+.brand:hover .brand-mark img {
+  transform: scale(1.04);
+  filter: drop-shadow(0 8px 14px rgba(26, 127, 100, 0.18));
 }
 
 .brand strong,
@@ -88,6 +104,7 @@ button {
 }
 
 .sidebar button {
+  position: relative;
   width: 100%;
   height: 42px;
   display: flex;
@@ -99,12 +116,89 @@ button {
   background: transparent;
   color: #51615a;
   cursor: pointer;
+  overflow: hidden;
+  transform: translateZ(0);
+  animation: nav-item-in 360ms var(--motion-ease) both;
+  animation-delay: calc(var(--nav-index) * 28ms);
+  transition:
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.sidebar button::before {
+  content: "";
+  width: 3px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0;
+  transform: scaleY(0.45);
+  transition:
+    opacity var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.sidebar button::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 8px;
+  background: rgba(26, 127, 100, 0.08);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.sidebar button svg,
+.sidebar button span {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar button svg {
+  flex: 0 0 auto;
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    stroke var(--motion-fast) ease;
+}
+
+.sidebar button:hover {
+  color: var(--accent);
+  background: #f4fbf8;
+  transform: translateX(2px);
+}
+
+.sidebar button:hover svg {
+  transform: translateY(-1px);
+}
+
+.sidebar button:active {
+  transform: translateX(2px) scale(0.985);
+}
+
+.sidebar button:active::after {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .sidebar button.active {
   color: var(--accent);
   background: var(--accent-soft);
   font-weight: 700;
+  box-shadow: inset 0 0 0 1px #cde9dc, 0 8px 18px rgba(26, 127, 100, 0.08);
+}
+
+.sidebar button.active::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.sidebar button.active svg {
+  transform: translateY(-1px);
 }
 
 .main {
@@ -157,6 +251,16 @@ button {
   width: 100%;
   justify-content: center;
   box-shadow: 0 1px 2px rgba(24, 51, 41, 0.04);
+  transition:
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.searchbox:hover {
+  border-color: #cde9dc;
+  box-shadow: 0 10px 24px rgba(24, 51, 41, 0.08);
+  transform: translateY(-1px);
 }
 
 .searchbox span {
@@ -172,11 +276,20 @@ button {
   border-color: var(--accent);
   cursor: pointer;
   font-weight: 700;
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) ease,
+    background-color var(--motion-fast) ease;
 }
 
 .primary-action:hover {
   box-shadow: 0 8px 18px rgba(26, 127, 100, 0.12);
   transform: translateY(-1px);
+}
+
+.primary-action:active,
+.text-action:active {
+  transform: scale(0.97);
 }
 
 .loading {
@@ -189,6 +302,7 @@ button {
   display: grid;
   gap: 18px;
   min-width: 0;
+  animation: panel-reveal var(--motion-slow) var(--motion-ease) both;
 }
 
 .kpi-grid {
@@ -205,10 +319,43 @@ button {
   border-radius: 8px;
   box-shadow: var(--shadow);
   min-width: 0;
+  transition:
+    border-color var(--motion-med) ease,
+    box-shadow var(--motion-med) var(--motion-ease),
+    transform var(--motion-med) var(--motion-ease);
+}
+
+.stat-card:hover,
+.panel:hover {
+  border-color: #d1e3dc;
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+}
+
+.stat-card:active,
+.panel:active {
+  transform: translateY(-1px) scale(0.998);
 }
 
 .stat-card {
   padding: 20px;
+  animation: card-in var(--motion-slow) var(--motion-ease) both;
+}
+
+.stat-card:nth-child(1) {
+  animation-delay: 20ms;
+}
+
+.stat-card:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.stat-card:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.stat-card:nth-child(4) {
+  animation-delay: 170ms;
 }
 
 .stat-card span,
@@ -223,6 +370,7 @@ button {
   margin: 10px 0 6px;
   font-size: 30px;
   line-height: 1;
+  animation: number-pop 420ms var(--motion-ease) both;
 }
 
 .overview-grid {
@@ -234,6 +382,19 @@ button {
 
 .panel {
   padding: 20px;
+  animation: card-in var(--motion-slow) var(--motion-ease) both;
+}
+
+.overview-grid .panel:nth-child(1) {
+  animation-delay: 110ms;
+}
+
+.overview-grid .panel:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.stack > .panel {
+  animation-delay: 210ms;
 }
 
 .panel-head {
@@ -419,6 +580,17 @@ button {
   border-radius: 8px;
   background: var(--surface-soft);
   border: 1px solid var(--line);
+  animation: row-in 360ms var(--motion-ease) both;
+  transition:
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.stock-row:hover {
+  border-color: #cde9dc;
+  box-shadow: 0 8px 20px rgba(24, 51, 41, 0.08);
+  transform: translateY(-1px);
 }
 
 .empty-inline,
@@ -489,6 +661,116 @@ tr:last-child td {
   color: var(--accent);
   cursor: pointer;
   font-weight: 700;
+  transition:
+    color var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.text-action:hover {
+  color: #0f5f49;
+  transform: translateY(-1px);
+}
+
+tbody tr {
+  animation: row-in 340ms var(--motion-ease) both;
+  transition:
+    background-color var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+tbody tr:nth-child(2) {
+  animation-delay: 30ms;
+}
+
+tbody tr:nth-child(3) {
+  animation-delay: 60ms;
+}
+
+tbody tr:nth-child(4) {
+  animation-delay: 90ms;
+}
+
+tbody tr:nth-child(5) {
+  animation-delay: 120ms;
+}
+
+tbody tr:hover {
+  background: #fbfdfc;
+  transform: translateX(2px);
+}
+
+@keyframes surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    filter: blur(var(--panel-blur));
+    transform: translateY(var(--panel-translate-y));
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes number-pop {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 920px) {
@@ -591,14 +873,34 @@ tr:last-child td {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .chart-card,
   .range-tabs button,
-  .primary-action {
+  .primary-action,
+  .sidebar button,
+  .stat-card,
+  .panel,
+  .stock-row,
+  tbody tr {
     transition: none;
+    animation: none;
   }
 
   .chart-card:hover,
-  .primary-action:hover {
+  .primary-action:hover,
+  .sidebar button:hover,
+  .stat-card:hover,
+  .panel:hover,
+  .stock-row:hover,
+  tbody tr:hover {
     transform: none;
   }
 }
