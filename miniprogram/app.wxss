@@ -27,7 +27,7 @@ page {
 
 .primary-btn {
   height: 88rpx;
-  line-height: 88rpx;
+  line-height: normal;
   border-radius: 16rpx;
   background: #1a7f64;
   color: #ffffff;
@@ -37,9 +37,25 @@ page {
 
 .ghost-btn {
   height: 72rpx;
-  line-height: 72rpx;
+  line-height: normal;
   border-radius: 14rpx;
   background: #eef6f2;
   color: #1a7f64;
   font-size: 28rpx;
+}
+
+.primary-btn,
+.ghost-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  font-family: inherit;
+}
+
+.primary-btn::after,
+.ghost-btn::after {
+  border: 0;
 }

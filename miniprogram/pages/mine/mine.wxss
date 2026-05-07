@@ -5,15 +5,44 @@
   padding: 26rpx;
 }
 
-.profile image {
+.avatar {
+  flex: 0 0 104rpx;
   width: 104rpx;
   height: 104rpx;
   border-radius: 52rpx;
   background: #edf2ef;
+  overflow: hidden;
+}
+
+.avatar-fallback {
+  position: relative;
+}
+
+.avatar-head {
+  position: absolute;
+  top: 24rpx;
+  left: 50%;
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  background: #1a7f64;
+  transform: translateX(-50%);
+}
+
+.avatar-shoulders {
+  position: absolute;
+  left: 50%;
+  bottom: 18rpx;
+  width: 58rpx;
+  height: 30rpx;
+  border-radius: 32rpx 32rpx 14rpx 14rpx;
+  background: #1a7f64;
+  transform: translateX(-50%);
 }
 
 .info {
   flex: 1;
+  min-width: 0;
 }
 
 .name {
@@ -22,8 +51,11 @@
 }
 
 .profile button {
-  width: 140rpx;
+  flex: 0 0 150rpx;
+  width: 150rpx;
   margin: 0;
+  padding: 0;
+  white-space: nowrap;
 }
 
 .order,

@@ -22,7 +22,7 @@
   </view>
 
   <view class="settle surface">
-    <view>
+    <view class="total-line">
       <text class="muted">合计</text>
       <text class="price total">¥{{total}}</text>
     </view>
