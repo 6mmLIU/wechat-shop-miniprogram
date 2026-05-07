@@ -23,6 +23,9 @@
   <view class="panel">
     <view class="panel-title">商品详情</view>
     <view class="desc">{{product.description}}</view>
+    <view class="detail-images" wx:if="{{detailImages.length}}">
+      <image wx:for="{{detailImages}}" wx:key="imageUrl" class="detail-image" src="{{item.imageUrl}}" mode="widthFix" />
+    </view>
   </view>
 
   <view class="panel">

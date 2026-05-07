@@ -6,6 +6,7 @@ Page({
     id: null,
     product: {},
     images: [],
+    detailImages: [],
     skuId: 0,
     activePrice: "0.00",
     activeStock: 0,
@@ -25,6 +26,7 @@ Page({
     this.setData({
       product,
       images,
+      detailImages: images.slice(1),
       skuId: firstSku ? firstSku.id : 0,
       activePrice: firstSku && firstSku.price ? firstSku.price : product.price,
       activeStock: firstSku ? Math.min(firstSku.stock, product.stock) : product.stock

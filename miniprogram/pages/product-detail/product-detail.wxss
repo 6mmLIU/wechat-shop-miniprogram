@@ -69,6 +69,18 @@
   line-height: 44rpx;
 }
 
+.detail-images {
+  margin-top: 22rpx;
+}
+
+.detail-image {
+  display: block;
+  width: 100%;
+  margin-top: 18rpx;
+  border-radius: 16rpx;
+  background: #f4f7f5;
+}
+
 .stars {
   color: #e6a23c;
   letter-spacing: 4rpx;
