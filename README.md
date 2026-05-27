@@ -6,19 +6,29 @@
 
 ## 项目截图
 
-### 小程序用户端流程
+### 微信小程序端
 
-![小程序用户端流程](docs/screenshots/miniprogram-flow.png)
+#### 首页与商品浏览
 
-### 管理后台概览
+![首页与商品浏览](docs/screenshots/miniprogram-flow.png)
+
+#### 商品详情
+
+![商品详情](docs/screenshots/miniprogram-detail.png)
+
+#### 购物车与提交订单
+
+![购物车与提交订单](docs/screenshots/miniprogram-order-flow.png)
+
+### 管理后台
 
 ![管理后台概览](docs/screenshots/admin-overview.png)
 
-### 商品管理
+#### 商品管理
 
 ![商品管理](docs/screenshots/admin-products.png)
 
-### 订单管理
+#### 订单管理
 
 ![订单管理](docs/screenshots/admin-orders.png)
 
